@@ -1,0 +1,995 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=Special+Elite&display=swap');
+
+body {
+    font-family: 'Inter', 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+body.ST {
+    font-family: 'Special Elite', 'Vazirmatn', serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.rahnamaChild {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.yearContainer p, .monthContainer p, .dayContainer p {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.yearBoxChild, .monthBoxChild, .dayBoxChild {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.taskForm {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 12px;
+}
+
+.input > p {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.input input, .timeAndTag input, .timeAndTag select {
+    font-size: 14px;
+}
+
+.titles {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.taskDiv {
+    font-size: 14px;
+}
+
+.taskDiv button {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+body.ST .taskForm, body.ST .rahnama {
+    letter-spacing: 0.3px;
+}
+
+body{
+--bg: #F5F0FA;
+--card: #FFFBFF;
+--text: #30243D;
+--muted: #82718F;
+--bordercolor: #E5D6EF;
+
+--buttoncolor: #A855A7;
+--hovercolor: #913F91;
+--primary-soft: #F3DDF3;
+
+--tile-hover: #F0E3F7;
+--tile-selected: #A855A7;
+
+--shadow: 0 3px 10px rgba(91, 48, 112, 0.09);
+--shadow-hover: 0 6px 16px rgba(91, 48, 112, 0.16);
+
+--rahnama-bg: #EBDCF4;
+--rahnama-text: #713C85;
+--rahnama-border: #D8BCE8;
+--rahnama-hover: #DFC5ED;
+
+--inputborder: #D8BCE8;
+}
+
+body.dark {
+    --bg: #111827;
+    --card: #1F2937;
+    --text: #F3F4F6;
+    --muted: #9CA3AF;
+    --bordercolor: #374151;
+
+    --buttoncolor: #818CF8;
+    --hovercolor: #6366F1;
+    --primary-soft: #312E81;
+
+    --tile-hover: #312E81;
+    --tile-selected: #818CF8;
+
+    --shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+    --rahnama-bg: #312E81;
+    --rahnama-text: #E0E7FF;
+    --rahnama-border: #4338CA;
+    --rahnama-hover: #3730A3;
+    --inputborder: #FFFFFF;
+}
+
+body.ST {
+    --bg: #100D12;
+    --card: #211820;
+    --text: #F5E9E5;
+    --muted: #B9A4A4;
+    --bordercolor: #49313A;
+
+    --buttoncolor: #D62828;
+    --hovercolor: #A4161A;
+    --primary-soft: #4A1822;
+
+    --tile-hover: #38202A;
+    --tile-selected: #D62828;
+
+    --shadow: 0 3px 12px rgba(214, 40, 40, 0.12);
+    --shadow-hover: 0 6px 18px rgba(214, 40, 40, 0.22);
+
+    --rahnama-bg: #3B1720;
+    --rahnama-text: #FCA5A5;
+    --rahnama-border: #7F1D1D;
+    --rahnama-hover: #581C27;
+    --inputborder: #FFFFFF;
+}
+
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.rahnama{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    top: -10px;
+    width: 100%;
+    height: 50px;
+    background-color: "none";
+}
+
+.rahnamaChild{
+    background-color: var(--rahnama-bg);
+    border: 1px solid var(--rahnama-border);
+    border-radius: 10px;
+    color: var(--rahnama-text);
+    padding: 3px;
+}
+
+.rahnamaChild:hover{
+    background-color: var(--rahnama-hover);
+}
+
+.yearContainer, .monthContainer, .dayContainer{
+    display: none;
+    width: 100%;
+    height: 100vh;
+}
+
+.yearContainer p, .monthContainer p, .dayContainer p{
+    width: fit-content;
+    margin: auto;
+}
+
+.yearBox{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.monthBox{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    direction: rtl;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.dayBox{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 60px;
+    gap: 10px;
+}
+
+.yearBoxChild, .monthBoxChild, .dayBoxChild{
+    border: 1px solid var(--bordercolor);
+    border-radius: 15px;
+    color: var(--text);
+    background-color: var(--card);
+    transition: 0.2s;
+}
+
+.yearBoxChild:hover, .monthBoxChild:hover, .dayBoxChild:hover{
+    background-color: var(--hovercolor);
+}
+
+.changeBtnsContainer{
+    position: fixed;
+    bottom: 5px;
+    left: 10px;
+    width: 50px;
+    height: 50px;
+}
+
+.mainChangeBtn{
+    font-size: 15px;
+    font-weight: bold;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #5EEAD4;
+    background-color: #0D9488;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    color: #FFFFFF;
+    border-radius: 50%;
+}
+
+.mainChangeBtn:hover{
+    background-color: #0F766E;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.4);
+}
+
+.mainChangeBtn:active{
+    transform: translate(-1px, 1px);
+}
+
+.lightTheme{
+    z-index: 5;
+    font-size: 15px;
+    font-weight: bold;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #F59E0B;
+    background-color: #FDE68A;
+    color: #78350F;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, .25);
+    border-radius: 50%;
+    transform: rotate(180deg);
+    transform: translate(3px, 3px);
+    transition: .5s;
+}
+
+.lightTheme:hover{
+    background-color: #FCD34D;
+}
+
+.darkTheme{
+    z-index: 5;
+    font-size: 15px;
+    font-weight: bold;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #64748B;
+    background-color: #334155;
+    color:  #F8FAFC;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .3);
+    border-radius: 50%;
+    transform: rotate(180deg);
+    transform: translate(3px, 3px);
+    transition: .5s;
+}
+
+.darkTheme:hover{
+    background-color: #1E293B;
+}
+
+.STTheme{
+    z-index: 5;
+    font-size: 15px;
+    font-weight: bold;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #E5383B;
+    background-color: #A4161A;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(164, 22, 26, .3);
+    border-radius: 50%;
+    transform: rotate(180deg);
+    transform: translate(3px, 3px);
+    transition: .5s;
+}
+
+.STTheme:hover{
+    background-color: #D62828;
+}
+
+
+.open .lightTheme{
+    transform: rotate(0deg);
+    transform: translate(-5px, -55px);
+}
+
+.open .darkTheme{
+    transform: rotate(180deg);
+    transform: translate(50px, -30px);
+}
+
+.open .STTheme{
+    transform: rotate(180deg);
+    transform: translate(55px, 22px);
+}
+
+.taskForm{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.input{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.input input{
+    padding: 10px;
+    background: linear-gradient(#ffffff, #797979);
+    border: 1px solid var(--inputborder);
+    border-radius: 10px;
+}
+
+.input input::placeholder{
+    color: var(--primary-soft);
+}
+
+.colorBtnDiv{
+    display: flex;
+    margin: 10px;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.colorBtnDiv button {
+    cursor: pointer;
+}
+
+.timeAndTag{
+    padding: 10px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 10px;
+    background-color: var(--card);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    box-shadow: var(--shadow);
+    gap: 10px;
+
+}
+
+.timeAndTag p{
+    text-align: center;
+    color: var(--muted);
+}
+
+.timeSelect, .tagInput{
+    border: 1px solid var(--buttoncolor);
+    border-radius: 10px;
+    padding: 5px;
+    background-color: var(--buttoncolor);
+    color: var(--primary-soft);
+}
+
+.tagInput::placeholder{
+    color: var(--primary-soft);
+}
+
+
+.btns{
+    margin: 10px;
+    width: 300px;
+    background-color: var(--card);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    padding: 10px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.btns button {
+    cursor: pointer;
+    width: 15%;
+    height: 20px;
+    background-color: var(--buttoncolor);
+    border: 1px solid var(--buttoncolor);
+    border-radius: 7px;
+    color: var(--primary-soft);
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.btns button:hover{
+    background-color: var(--hovercolor);
+}
+
+/* .titles {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-right: 10px;
+}
+
+.titles p {
+    flex: 3;
+    text-align: center;
+}
+
+.tasks{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 20px;
+}
+
+.taskDiv {
+    padding: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: var(--card);
+    color: var(--muted);
+    gap: 2px;
+}
+
+.taskDiv > * {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    white-space: nowrap;
+    text-align: center;
+} */
+
+.titles,
+.taskDiv {
+display: grid;
+grid-template-columns:
+minmax(180px, 2.5fr)
+1fr
+minmax(80px, 1.3fr)
+1.3fr
+0.8fr
+0.9fr
+0.9fr;
+
+align-items: center;
+gap: 5px;
+min-width: 760px;
+}
+
+.titles {
+width: 100%;
+padding: 10px;
+text-align: center;
+}
+
+.titles p {
+text-align: center;
+}
+
+.tasks {
+width: 100%;
+display: flex;
+flex-direction: column;
+gap: 12px;
+overflow-x: auto;
+padding-bottom: 10px;
+}
+
+.taskDiv {
+width: 100%;
+padding: 12px 10px;
+border: 1px solid var(--bordercolor);
+border-radius: 12px;
+background-color: var(--card);
+box-shadow: var(--shadow);
+}
+
+.taskDiv > * {
+min-width: 0;
+max-width: 100%;
+overflow-x: auto;
+white-space: nowrap;
+text-align: center;
+}
+
+
+/*  */
+.title{
+    color: black;
+    min-width: 50px;
+    text-align: center;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.colorBtn{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.taskDiv .edit, .taskDiv .remove, .taskDiv .timer{
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--buttoncolor);
+    border: 1px solid var(--bordercolor);
+    color: var(--primary-soft);
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.taskDiv .edit:hover, .taskDiv .remove:hover, .taskDiv .timer:hover{
+    background-color: var(--hovercolor);
+    color: var(--tile-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+.notStarted{
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: rgba(255, 0, 0, 0.205);
+    color: rgb(233, 37, 37);
+    border: 1px solid rgb(189, 0, 0);
+    box-shadow: 1px 4px 12px red;
+    transition: .3s;
+}
+
+.notStarted:hover{
+    background-color: rgba(255, 0, 0, 0.555);
+    box-shadow: 0px 4px 12px rgb(255, 36, 36);
+}
+
+
+
+.started{
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 255, 0.151);
+    color: rgb(134, 134, 223);
+    border: 1px solid rgb(0, 0, 141);
+    box-shadow: 1px 4px 12px rgb(0, 19, 185);
+    transition: .3s;
+}
+
+.started:hover{
+    background-color: rgba(0, 0, 255, 0.336);
+    box-shadow: 0px 4px 12px rgb(0, 22, 221);
+}
+
+.done{
+    padding: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: rgba(0, 255, 0, 0.13);
+    color: rgb(38, 218, 38);
+    border: 1px solid green;
+    box-shadow: 0px 4px 12px green;
+    transition: .3s;
+}
+
+.done:hover{
+    background-color: rgba(0, 255, 0, 0.377);
+    box-shadow: 0px 4px 12px rgb(0, 204, 0);
+}
+
+/* .timerContainer {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    height: 100vh;
+    width: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.stopBtn{
+    padding: 10px;
+    background-color: var(--buttoncolor);
+    color: var(--primary-soft);
+    border: 1px solid var(--bordercolor);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.stopBtn:hover{
+    background-color: var(--hovercolor);
+    box-shadow: var(--shadow-hover);
+} */
+
+.timerContainer {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 1000;
+
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 35px;
+
+width: 100%;
+min-height: 100vh;
+padding: 20px;
+
+background:
+    radial-gradient(
+        circle at center,
+        var(--primary-soft),
+        var(--bg) 70%
+    );
+
+color: var(--text);
+}
+
+.timerTitle {
+max-width: 90%;
+font-size: clamp(20px, 4vw, 32px);
+font-weight: 700;
+text-align: center;
+overflow-wrap: anywhere;
+}
+
+.clock {
+font-family: 'Inter', monospace;
+font-size: clamp(55px, 13vw, 110px);
+font-weight: 700;
+font-variant-numeric: tabular-nums;
+letter-spacing: 3px;
+
+color: var(--buttoncolor);
+text-shadow: 0 5px 25px var(--shadow);
+}
+
+.stopBtn {
+min-width: 130px;
+padding: 12px 30px;
+
+border: 1px solid var(--bordercolor);
+border-radius: 12px;
+
+background-color: var(--buttoncolor);
+color: white;
+
+font-size: 15px;
+font-weight: 700;
+letter-spacing: 2px;
+
+cursor: pointer;
+box-shadow: var(--shadow);
+transition: 0.25s;
+}
+
+.stopBtn:hover {
+background-color: var(--hovercolor);
+box-shadow: var(--shadow-hover);
+transform: translateY(-3px);
+}
+
+.stopBtn:active {
+transform: scale(0.96);
+}
+
+body.ST .clock {
+font-family: 'Special Elite', monospace;
+color: #E5383B;
+text-shadow: 0 0 15px rgba(229, 56, 59, 0.5);
+}
+
+body.ST .timerContainer {
+background:
+radial-gradient(
+circle at center,
+#38202A,
+#100D12 75%
+);
+}
+
+
+
+
+
+/*  */
+/* TABLET */
+@media (max-width: 900px) {
+
+.taskForm {
+    width: 100%;
+    padding: 15px;
+}
+
+.titles,
+.taskDiv {
+    grid-template-columns:
+        minmax(130px, 2fr)
+        0.9fr
+        1fr
+        1fr
+        0.8fr
+        0.8fr
+        0.8fr;
+}
+
+.taskDiv {
+    font-size: 12px;
+}
+
+.taskDiv button {
+    font-size: 11px;
+    padding: 5px 3px;
+}
+
+.yearBox,
+.monthBox {
+    gap: 8px;
+}
+
+.dayBox {
+    grid-auto-rows: 55px;
+    gap: 7px;
+}
+
+.timerTitle {
+    font-size: 26px;
+}
+}
+/* MOBILE */
+@media (max-width: 600px) {
+
+body {
+    font-size: 14px;
+}
+
+/* Calendar */
+
+.yearContainer,
+.monthContainer,
+.dayContainer {
+    height: 100dvh;
+    padding: 65px 12px 20px;
+}
+
+.yearContainer p,
+.monthContainer p,
+.dayContainer p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.yearBox {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+}
+
+.monthBox {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+.dayBox {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: minmax(40px, 1fr);
+    gap: 5px;
+}
+
+.yearBoxChild,
+.monthBoxChild,
+.dayBoxChild {
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+/* Breadcrumb */
+
+.rahnama {
+    top: 0;
+    height: 45px;
+    padding: 5px 10px;
+    z-index: 20;
+}
+
+.rahnamaChild {
+    font-size: 12px;
+    padding: 5px 8px;
+}
+
+/* Theme buttons */
+
+.changeBtnsContainer {
+    bottom: 15px;
+    left: 15px;
+    z-index: 30;
+}
+
+/* Task Form */
+
+.taskForm {
+    width: 100%;
+    padding: 65px 12px 80px;
+    gap: 15px;
+}
+
+.input {
+    width: 100%;
+}
+
+.input input {
+    width: 100%;
+    max-width: 350px;
+}
+
+.colorBtnDiv {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.timeAndTag {
+    width: 100%;
+    max-width: 350px;
+    grid-template-columns: 1fr;
+}
+
+.timeAndTag input,
+.timeAndTag select {
+    width: 100%;
+    min-height: 40px;
+}
+
+.btns {
+    width: 100%;
+    max-width: 350px;
+}
+
+.btns button {
+    width: auto;
+    min-width: 65px;
+    min-height: 35px;
+    padding: 5px 10px;
+}
+
+/* Task List */
+
+.titles {
+    display: none;
+}
+
+.tasks {
+    width: 100%;
+    overflow: visible;
+    gap: 15px;
+}
+
+.taskDiv {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.taskDiv > * {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    padding: 7px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.taskDiv .title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.taskDiv button {
+    min-height: 38px;
+    font-size: 13px;
+}
+
+/* Timer */
+
+.timerContainer {
+    padding: 20px;
+    gap: 30px;
+}
+
+.timerTitle {
+    font-size: 22px;
+}
+
+.clock {
+    font-size: clamp(45px, 15vw, 75px);
+    letter-spacing: 1px;
+}
+
+.stopBtn {
+    width: 150px;
+    min-height: 45px;
+}
+}
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+.dayBox {
+    grid-auto-rows: minmax(35px, 1fr);
+    gap: 3px;
+}
+
+.dayBoxChild {
+    font-size: 12px;
+    border-radius: 7px;
+}
+
+.yearBoxChild,
+.monthBoxChild {
+    font-size: 13px;
+}
+
+.taskDiv {
+    padding: 10px;
+}
+
+.timerTitle {
+    font-size: 19px;
+}
+
+.clock {
+    font-size: 45px;
+}
+}
