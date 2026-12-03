@@ -5,7 +5,9 @@
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=Special+Elite&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nosifer&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
 body {
     font-family: 'Inter', 'Vazirmatn', sans-serif;
     font-size: 15px;
@@ -13,7 +15,7 @@ body {
 }
 
 body.ST {
-    font-family: 'Special Elite', 'Vazirmatn', serif;
+    font-family: 'Nosifer', 'Vazirmatn', sans-serif;
 }
 
 button, input, select {
@@ -586,6 +588,7 @@ text-align: center;
 
 .notStarted:hover{
     background-color: rgba(255, 0, 0, 0.555);
+    color: rgb(177, 8, 8);
     box-shadow: 0px 4px 12px rgb(255, 36, 36);
 }
 
@@ -604,6 +607,7 @@ text-align: center;
 
 .started:hover{
     background-color: rgba(0, 0, 255, 0.336);
+    color: rgb(80, 80, 219);
     box-shadow: 0px 4px 12px rgb(0, 22, 221);
 }
 
@@ -620,124 +624,101 @@ text-align: center;
 
 .done:hover{
     background-color: rgba(0, 255, 0, 0.377);
+    color: rgb(23, 170, 23);
     box-shadow: 0px 4px 12px rgb(0, 204, 0);
 }
 
-/* .timerContainer {
+.timerContainer {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    height: 100vh;
+    gap: 35px;
+
     width: 100%;
-    background-color: var(--bg);
+    min-height: 100vh;
+    padding: 20px;
+
+    background: radial-gradient(circle at center, var(--primary-soft), var(--bg) 70%);
     color: var(--text);
 }
 
-.stopBtn{
-    padding: 10px;
-    background-color: var(--buttoncolor);
-    color: var(--primary-soft);
-    border: 1px solid var(--bordercolor);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-}
-
-.stopBtn:hover{
-    background-color: var(--hovercolor);
-    box-shadow: var(--shadow-hover);
-} */
-
-.timerContainer {
-display: none;
-position: fixed;
-inset: 0;
-z-index: 1000;
-
-flex-direction: column;
-justify-content: center;
-align-items: center;
-gap: 35px;
-
-width: 100%;
-min-height: 100vh;
-padding: 20px;
-
-background:
-    radial-gradient(
-        circle at center,
-        var(--primary-soft),
-        var(--bg) 70%
-    );
-
-color: var(--text);
-}
-
 .timerTitle {
-max-width: 90%;
-font-size: clamp(20px, 4vw, 32px);
-font-weight: 700;
-text-align: center;
-overflow-wrap: anywhere;
+    max-width: 90%;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .clock {
-font-family: 'Inter', monospace;
-font-size: clamp(55px, 13vw, 110px);
-font-weight: 700;
-font-variant-numeric: tabular-nums;
-letter-spacing: 3px;
+    font-family: 'Inter', monospace;
+    font-size: clamp(55px, 13vw, 110px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
 
-color: var(--buttoncolor);
-text-shadow: 0 5px 25px var(--shadow);
+    color: var(--buttoncolor);
+    text-shadow: 0 5px 25px var(--shadow);
 }
 
 .stopBtn {
-min-width: 130px;
-padding: 12px 30px;
+    min-width: 130px;
+    padding: 12px 30px;
 
-border: 1px solid var(--bordercolor);
-border-radius: 12px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 12px;
 
-background-color: var(--buttoncolor);
-color: white;
+    background-color: var(--buttoncolor);
+    color: white;
 
-font-size: 15px;
-font-weight: 700;
-letter-spacing: 2px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
 
-cursor: pointer;
-box-shadow: var(--shadow);
-transition: 0.25s;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: 0.25s;
 }
 
 .stopBtn:hover {
-background-color: var(--hovercolor);
-box-shadow: var(--shadow-hover);
-transform: translateY(-3px);
+    background-color: var(--hovercolor);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
 }
 
 .stopBtn:active {
-transform: scale(0.96);
+    transform: scale(0.96);
 }
 
 body.ST .clock {
-font-family: 'Special Elite', monospace;
-color: #E5383B;
-text-shadow: 0 0 15px rgba(229, 56, 59, 0.5);
+    font-family: 'Special Elite', monospace;
+    color: #E5383B;
+    text-shadow: 0 0 15px rgba(229, 56, 59, 0.5);
 }
 
 body.ST .timerContainer {
-background:
-radial-gradient(
-circle at center,
-#38202A,
-#100D12 75%
-);
+    background: radial-gradient(circle at center,#38202A,#100D12 75%);
 }
 
+.btns {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+}
 
+.btns button {
+    width: 70px;
+    height: 25px;
+    min-width: 90px;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 
 
@@ -888,15 +869,22 @@ body {
 }
 
 .btns {
+    display: flex;
     width: 100%;
     max-width: 350px;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px, 5vw, 20px);
 }
 
 .btns button {
+    flex: 1 1 0;
     width: auto;
-    min-width: 65px;
-    min-height: 35px;
-    padding: 5px 10px;
+    min-width: 0;
+    max-width: 90px;
+    height: 35px;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 /* Task List */
