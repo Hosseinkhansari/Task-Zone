@@ -387,7 +387,7 @@ let addBtnEvent = (event) => {
         task["title"] = taskName
         task["time"] = time
         task["tag"] = currentTag
-        task["status"] = "Not Started"
+        task["status"] = "notStarted"
         task["edit"] = "Edit"
         task["remove"] = "Remove"
         task["timer"] = timerTime
@@ -445,8 +445,14 @@ let buildTasks = () => {
                 keyButton.dataset.id = taskList[date]["data"][i]["id"]
 
                 if (key == "status"){
-                    keyButton.setAttribute("class", "notStarted")
-                    keyButton.innerHTML = "NOT STARTED"
+                    let statusValue = taskList[date]["data"][i][key]
+                    keyButton.setAttribute("class", statusValue)
+                    if (statusValue == "notStarted")
+                        keyButton.innerHTML = "NOT STARTED"
+                    else if (statusValue == "started")
+                        keyButton.innerHTML = "STARTED"
+                    else if (statusValue == "done")
+                        keyButton.innerHTML = "DONE"
                     keyButton.addEventListener("click", statusBtnEvent)
                 }
                 else{
@@ -477,18 +483,31 @@ let buildTasks = () => {
 
 
 let statusBtnEvent = (event) => {
+    // if (event.currentTarget.className == "notStarted"){
+
+    //     event.currentTarget.className = "started"
+    //     event.currentTarget.innerHTML = "STARTED"
+    // }
+    // else if (event.currentTarget.className == "started"){
+    //     event.currentTarget.className = "done"
+    //     event.currentTarget.innerHTML = "DONE"
+    // }
+    // else if (event.currentTarget.className == "done"){
+    //     event.currentTarget.className = "notStarted"
+    //     event.currentTarget.innerHTML = "NOT STARTED"
+    // }
+    let taskId = Number(event.currentTarget.dataset.id)
+    let selectedStatusTask = taskList[date]["data"].find(task => task.id === taskId)
     if (event.currentTarget.className == "notStarted"){
-        event.currentTarget.className = "started"
-        event.currentTarget.innerHTML = "STARTED"
+        selectedStatusTask["status"] = "started"
     }
     else if (event.currentTarget.className == "started"){
-        event.currentTarget.className = "done"
-        event.currentTarget.innerHTML = "DONE"
+        selectedStatusTask["status"] = "done"        
     }
     else if (event.currentTarget.className == "done"){
-        event.currentTarget.className = "notStarted"
-        event.currentTarget.innerHTML = "NOT STARTED"
+        selectedStatusTask["status"] = "notStarted"        
     }
+    buildTasks()
 }
 
 
